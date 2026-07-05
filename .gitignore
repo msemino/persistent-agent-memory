@@ -1,0 +1,5 @@
+# semantic index artifacts (illustrative — not shipped)
+.semantic/venv/
+.semantic/lancedb/
+__pycache__/
+*.pyc

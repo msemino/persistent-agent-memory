@@ -1,0 +1,14 @@
+#!/bin/sh
+# Sanitized example: combined post-commit hook for the LEAN repo.
+#   1. keep the local semantic index fresh
+#   2. push the summary to its GitHub backup (source-of-truth rule)
+#
+# The DEEP repo uses a simpler variant (push only) — see docs/sync.md.
+
+# 1. refresh the vector index incrementally so search never goes stale
+if [ -x .semantic/venv/bin/python ]; then
+    .semantic/venv/bin/python .semantic/index.py --incremental || true
+fi
+
+# 2. push to GitHub — "if it didn't reach origin/main, it isn't saved"
+git push origin main || true
